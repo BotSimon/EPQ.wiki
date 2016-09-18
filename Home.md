@@ -6,6 +6,7 @@ git book
 Work packages 
 Timetable
 Git in command line on raspberry pi 
+**Latex**
 **Look at Jonathan's project proposal as an example**
 
 https://git-scm.com/book/en/v2
