@@ -34,11 +34,11 @@ Re create the original project within the new folder, and using Git
 
 Replicate existing project
 Extend existing project; 
-1: Make home page link to the reviews listing page
-2: Make the links on the reviews page direct to the actual reviews, so they display on the web browser
-3: Chapters 1-4
-4: Github
-5: Document everything
-6: Chromebook > Rasberry Pi
-7: Initial proposal 
-8: Draft project proposal
+1: Make home page link to the reviews listing page  
+2: Make the links on the reviews page direct to the actual reviews, so they display on the web browser  
+3: Chapters 1-4  
+4: Github  
+5: Document everything  
+6: Chromebook > Rasberry Pi (VNC)  
+7: Initial proposal   
+8: Draft project proposal  
