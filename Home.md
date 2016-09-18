@@ -1,3 +1,3 @@
 Welcome to the EPQ wiki!
 
-_bold text_ 
+*bold text*  **dgdg**
