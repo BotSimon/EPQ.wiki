@@ -29,3 +29,5 @@ git log --oneline (prints previous lines' history)
 git status (shows what has been changed and what has been "staged" and un tracked files(not in git repository, these could be staged files))  
 
 Re create the original project within the new folder, and using Git
+
+`$ . venv/bin/activate`
