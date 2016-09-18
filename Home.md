@@ -4,10 +4,20 @@ Things to remember -
 Project structure 
 git book
 Work packages 
-Timetable 
+Timetable
+Git in command line on raspberry pi 
 **Look at Jonathan's project proposal as an example**
 
 https://git-scm.com/book/en/v2
 
 Play around with git, understand it
+
+git add [*nameoffile*]
+git add -u (add all changed files)
+git commit -m "*useful message, comments*"
+git push (pushes current branch and all added files to github)
+git log (prints git history)
+git log --oneline (prints previous lines' history)
+git status (shows what has been changed and what has been "staged" and un tracked files(not in git repository, these could be staged files))
+
 
