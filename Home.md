@@ -81,3 +81,5 @@ I was about to give up hope for the day..until I looked at this wiki and I found
 `$. venv/bin/activate`
 
 This for some reason allowed me permission to get into the virtual environment.
+
+**GET VNC WORKING ON LAPTOP**
