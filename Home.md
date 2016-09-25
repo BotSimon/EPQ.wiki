@@ -42,3 +42,42 @@ Extend existing project;
 6: Chromebook > Rasberry Pi (VNC)  
 7: Initial proposal   
 8: Draft project proposal  
+
+24/09/16
+
+Began project. 
+
+Initially I began by attempting to create an *application instance* using
+
+$from flask import Flask
+$app = Flask(_name_)
+
+however I was greeted with this error:
+
+*from:can't read /var/mail/flask*
+
+SO I decided to create a new directory using
+
+$mkdir myproject
+$cd myproject
+$virtualenv venv
+$venv/bin/activate
+
+But I was greeted with this error:
+
+*bash:venv/bin/activate: Permission denied*
+
+I looked around on the internet as to what caused this error, and I tried multiple solutions including:
+
+$/bin/bash --rcfile bin/activate
+pi@raspberrypi:~/myproject virtualenv venv
+
+I didn't really understand what this did or how it was going to help, so I closed the terminal and started again.
+
+I also started learning some unix code including, ls(listing directory contents) cd(going into a directory) and cd ..(going up a directory).
+
+I was about to give up hope for the day..until I looked at this wiki and I found a command that I had written from last week:
+
+$. venv/bin/activate
+
+This for some reason allowed me permission to get into the virtual environment.
