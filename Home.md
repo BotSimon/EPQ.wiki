@@ -69,8 +69,8 @@ But I was greeted with this error:
 
 I looked around on the internet as to what caused this error, and I tried multiple solutions including:
 
-`$/bin/bash --rcfile bin/activate`
-`pi@raspberrypi:~/myproject virtualenv venv`
+`$/bin/bash --rcfile bin/activate`    
+`pi@raspberrypi:~/myproject virtualenv venv`    
 
 I didn't really understand what this did or how it was going to help, so I closed the terminal and started again.
 
