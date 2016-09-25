@@ -58,9 +58,9 @@ however I was greeted with this error:
 
 SO I decided to create a new directory using
 
-`$mkdir myproject
-$cd myproject
-$virtualenv venv
+`$mkdir myproject  
+$cd myproject  
+$virtualenv venv  
 $venv/bin/activate`
 
 But I was greeted with this error:
