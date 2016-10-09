@@ -89,7 +89,7 @@ Learn vi
 
 Created a *very* basic web page. The original code was this:
 
-```from flask import Flask    
+``` from flask import Flask    
 app = Flask(__name__)    
 
 @app.route(')    
@@ -102,18 +102,18 @@ if __name__ == '__main__':
  I saved it using "ZZ" in Vi (I coded all of it in Vi) as hello.py
 I then ran it using
 
-```python hello.py run server --host 0.0.0.0
+``` python hello.py run server --host 0.0.0.0
 ```
 It gave me an error so I ran it as
 
-```python hello.py runserver --host 0.0.0.0
+``` python hello.py runserver --host 0.0.0.0
 ```
 which presented "hello world" in H1 text when I typed in "localhost:5000" into the web browser. This only allowed me to view it locally on my machine however.
 
 After an hour or two I came up with this code:
 
-```
-from flask import Flask
+
+``` from flask import Flask
 from flask script import Manager
 app = Flask(__name__)
 
