@@ -140,8 +140,7 @@ def search(name):
 
 if __name__ == '__main__':
     manager.run()
-    app.run(debug=True)
-```
+    app.run(debug=True)```
 
 I made use of dymamic pages, and about half of chapter 2. This ^ is the basic structure of the site.
 
