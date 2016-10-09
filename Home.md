@@ -91,14 +91,14 @@ Created a *very* basic web page. The original code was this:
 
 ```from flask import Flask    
 app = Flask(__name__)    
-
-@app.route(')    
+```
+```@app.route(')    
 def index():    
     return '<h1>hello world</h1>'         
-
-if __name__ == '__main__':        
+```
+```if __name__ == '__main__':        
     app.run(debug=True)    ```
-
+```
  I saved it using "ZZ" in Vi (I coded all of it in Vi) as hello.py
 I then ran it using
 
@@ -112,7 +112,7 @@ which presented "hello world" in H1 text when I typed in "localhost:5000" into t
 
 After an hour or two I came up with this code:
 
- '''from flask import Flask
+ ```from flask import Flask
 from flask script import Manager
 app = Flask(__name__)
 
@@ -140,7 +140,8 @@ def search(name):
 
 if __name__ == '__main__':
     manager.run()
-    app.run(debug=True)```
+    app.run(debug=True)
+```
 
 I made use of dymamic pages, and about half of chapter 2. This ^ is the basic structure of the site.
 
