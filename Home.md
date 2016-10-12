@@ -145,3 +145,51 @@ After an hour or two I came up with this code:
 
 I made use of dymamic pages, and about half of chapter 2. This ^ is the basic structure of the site.
 
+9/10/16
+
+Made use of templates and bootstrap. The top section of my code looked like this:
+
+    from flask import Flask, render_template
+    from flask_script import Manager
+    from flask_bootstrap import Bootstrap
+    app = Flask(__name__)
+    bootstrap = Bootstrap(app)
+    manager = Manager(app)
+
+I made use of templates...my app routes now rendered templates instead of rendering hard code as they have done previously. It looked like this.
+
+    @app.route('/)
+    def home():
+        return render_template('index.html')
+
+I also used parameter parsing within the routes:
+  
+    @app.route('/user/<name>')
+    def user(name):
+        return render_template('user.html', name=name)
+
+I also wrote some error handlers
+
+    @app.errorhandler(404)
+    def page_not_found(e):
+        return render_template('404.html')
+
+    @app.errorhandler(500)
+    def internal_server_error(e):
+        return render_template('500.html')
+
+The base template I used is on page 30 of the Python book.
+
+An example of a template is the index template here:
+
+    {% extends "base.html" %}
+    {% block page_content %}
+    <h1>Hello world</h1>
+    {% endblock %}
+
+An example of one of the error templates, the 404 template, is here:
+
+    {% extends "base.html" %}
+    {% block page_content %}
+    {<h1>page not found :(</h1>
+    {% endblock %}
