@@ -104,12 +104,12 @@ def index():
  I saved it using "ZZ" in Vi (I coded all of it in Vi) as hello.py
 I then ran it using
 
-```python hello.py run server --host 0.0.0.0    
-```
+```python hello.py run server --host 0.0.0.0```        
+
 It gave me an error so I ran it as
 
-```python hello.py runserver --host 0.0.0.0    
-```
+```python hello.py runserver --host 0.0.0.0```    
+
 which presented "hello world" in H1 text when I typed in "localhost:5000" into the web browser. This only allowed me to view it locally on my machine however.
 
 After an hour or two I came up with this code:
@@ -142,8 +142,7 @@ def search(name):
 ```
 ```if __name__ == '__main__':    
     manager.run()    
-    app.run(debug=True)    
-```
+    app.run(debug=True)```    
 
 I made use of dymamic pages, and about half of chapter 2. This ^ is the basic structure of the site.
 
