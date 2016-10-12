@@ -91,58 +91,58 @@ Learn vi
 
 Created a *very* basic web page. The original code was this:
 
-```from flask import Flask       
-app = Flask(__name__)        
+    from flask import Flask       
+    app = Flask(__name__)        
 
-@app.route(')        
-def index():        
-    return '<h1>hello world</h1>'             
+    @app.route(')        
+    def index():        
+        return '<h1>hello world</h1>'             
 
-if __name__ == '__main__':            
-app.run(debug=True)        
-```
+    if __name__ == '__main__':            
+    app.run(debug=True)        
+
  I saved it using "ZZ" in Vi (I coded all of it in Vi) as hello.py
 I then ran it using
 
-```python hello.py run server --host 0.0.0.0```        
+    python hello.py run server --host 0.0.0.0        
 
 It gave me an error so I ran it as
 
-```python hello.py runserver --host 0.0.0.0```    
+    python hello.py runserver --host 0.0.0.0    
 
 which presented "hello world" in H1 text when I typed in "localhost:5000" into the web browser. This only allowed me to view it locally on my machine however.
 
 After an hour or two I came up with this code:
 
 
-```from flask import Flask    
-from flask script import Manager    
-app = Flask(__name__)    
-manager = Manager(app)    
+    from flask import Flask    
+    from flask script import Manager    
+    app = Flask(__name__)    
+    manager = Manager(app)    
 
-@app.route('/')     
-def index():    
-    return """<html>    
-   <head>    
-   <title>this is my website</title>    
-   </head>    
-   <body>    
-   <h1>Welcome to my book review site</h1>   
-   <p>There are book reviews on this site</p>    
-   <body>    
-   </html>"""        
+    @app.route('/')     
+    def index():    
+        return """<html>    
+       <head>    
+       <title>this is my website</title>    
+       </head>    
+       <body>    
+       <h1>Welcome to my book review site</h1>   
+       <p>There are book reviews on this site</p>    
+       <body>    
+       </html>"""        
 
-@app.route('/search/<name>')    
-def search(name):    
-    return '<h1> This is the review for %s<h1><p><i>Review text</i></p> & name    
+    @app.route('/search/<name>')    
+    def search(name):    
+        return '<h1> This is the review for %s<h1><p><i>Review text</i></p> & name    
 
-#@app.route('write')    
-#@app.route('read')    
-#@app.route ('error')    
+    #@app.route('write')    
+    #@app.route('read')    
+    #@app.route ('error')    
 
-if __name__ == '__main__':    
-    manager.run()    
-    app.run(debug=True)```    
+    if __name__ == '__main__':    
+        manager.run()    
+        app.run(debug=True)    
 
 I made use of dymamic pages, and about half of chapter 2. This ^ is the basic structure of the site.
 
