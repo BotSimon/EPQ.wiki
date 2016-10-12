@@ -30,7 +30,7 @@ git status (shows what has been changed and what has been "staged" and un tracke
 
 Re create the original project within the new folder, and using Git
 
-`$ . venv/bin/activate`
+    $ . venv/bin/activate
 
 Replicate existing project
 Extend existing project; 
@@ -49,29 +49,29 @@ Began project.
 
 Initially I began by attempting to create an *application instance* using
 
-``` $from flask import Flask
-$app = Flask(_name_)
-```
+    $from flask import Flask
+    $app = Flask(_name_)
+
 however I was greeted with this error:
 
-``` from:can't read /var/mail/flask
-```
+    from:can't read /var/mail/flask
+
 SO I decided to create a new directory using
 
-``` mkdir myproject         
-cd myproject      
-virtualenv venv       
-venv/bin/activate       
-```
+    mkdir myproject         
+    cd myproject      
+    virtualenv venv       
+    venv/bin/activate       
+
 But I was greeted with this error:
 
-``` bash:venv/bin/activate: Permission denied
-```
+    bash:venv/bin/activate: Permission denied
+
 I looked around on the internet as to what caused this error, and I tried multiple solutions including:
 
-``` $/bin/bash --rcfile bin/activate   
-pi@raspberrypi:~/myproject virtualenv venv
-```    
+    $/bin/bash --rcfile bin/activate   
+    pi@raspberrypi:~/myproject virtualenv venv
+   
 
 I didn't really understand what this did or how it was going to help, so I closed the terminal and started again.
 
@@ -79,8 +79,7 @@ I also started learning some unix code including, ls(listing directory contents)
 
 I was about to give up hope for the day..until I looked at this wiki and I found a command that I had written from last week:
 
-``` $. venv/bin/activate
-```
+    $. venv/bin/activate
 
 This for some reason allowed me permission to get into the virtual environment.
 
