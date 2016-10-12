@@ -93,13 +93,13 @@ Created a *very* basic web page. The original code was this:
 
 ```from flask import Flask       
 app = Flask(__name__)        
-```
-```@app.route(')        
+
+@app.route(')        
 def index():        
     return '<h1>hello world</h1>'             
-```
-```if __name__ == '__main__':            
-    app.run(debug=True)        
+
+if __name__ == '__main__':            
+app.run(debug=True)        
 ```
  I saved it using "ZZ" in Vi (I coded all of it in Vi) as hello.py
 I then ran it using
@@ -119,8 +119,8 @@ After an hour or two I came up with this code:
 from flask script import Manager    
 app = Flask(__name__)    
 manager = Manager(app)    
-```
-```@app.route('/')     
+
+@app.route('/')     
 def index():    
     return """<html>    
    <head>    
@@ -130,17 +130,17 @@ def index():
    <h1>Welcome to my book review site</h1>   
    <p>There are book reviews on this site</p>    
    <body>    
-   </html>"""    
-```
-```@app.route('/search/<name>')    
+   </html>"""        
+
+@app.route('/search/<name>')    
 def search(name):    
     return '<h1> This is the review for %s<h1><p><i>Review text</i></p> & name    
-```
-```#@app.route('write')    
+
+#@app.route('write')    
 #@app.route('read')    
 #@app.route ('error')    
-```
-```if __name__ == '__main__':    
+
+if __name__ == '__main__':    
     manager.run()    
     app.run(debug=True)```    
 
