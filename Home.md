@@ -245,3 +245,45 @@ An example of one of the error templates, the 404 template, is here:
     {% endblock %}
 
 16/10/16
+
+Today I managed to get the 'write' app route to actually ask for and save a word document. I did this by using validators, classes and functions.
+
+I did this first by writing the class which I will use to receive the following variables from the user in the "write a review" page: Author of the review, the review itself, the author of the book and the title of the book. I used validators to ensure that the user actually writes something in each of the boxes.
+
+Here is the class that I wrote:
+
+    class NameForm(Form):
+    name = StringField('What is your name?', validators=[Required()])
+    review = TextAreaField('Write a review', validators=[Required()])
+    author = StringField('Name of author', validators=[Required()])
+    title = StringField('Title of book reviewed', validators=[Required()])
+    submit = SubmitField('submit')
+
+Name, review, author and title are all variables which hold the text inputted by the user.
+
+I then created a function named "writetofile". This is where I would write the data from the class function into .txt files which will be recalled at a later date.
+
+Here is what my function looks like:
+
+    def writetofile (name, review, author, title):
+        text="name: {}, \nreview: {}, \nauthor: {}, \ntitle: {}".format(name, review, author, title)
+        filename="{}_{}_{}".format(author, title, name)
+        completename = os.path.join(save_path, filename+".txt")
+        file1 = open(completename, "w")
+        file1.write(text)
+        file1.close()
+
+I then passed those variables into my 'write' approute. This is what it looks like:
+
+    def write():
+        form = NameForm()
+            name = form.name.data
+            review = form.review.data
+            author = form.author.data
+            title = form.title.data
+            writetofile(name, review, author, title)
+        return render_template('write.html',
+            form = form, write_active="active")
+
+Basically "if form.validate_on_submit:", validates on submit (passes the validation) then the variables from the class are passed into the "writetofile" function, where the writetofile function is passed. I haven't however created an alternative as to what happens if the class does *not* validate on submit, or a way to acknowledge whether or not the file has been sucessfully uploaded.
+
