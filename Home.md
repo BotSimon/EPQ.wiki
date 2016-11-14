@@ -1,4 +1,4 @@
-[[newpage]]
+![](http://imgur.com/flrm9GJ)[[newpage]]
 
 Things to remember -
 
@@ -243,7 +243,7 @@ An example of one of the error templates, the 404 template, is here:
     {% block page_content %}
     {<h1>page not found :(</h1>
     {% endblock %}
-
+![](http://imgur.com/flrm9GJ) (This is an example of both the base template and the error template)
 16/10/16
 
 Today I managed to get the 'write' app route to actually ask for and save a word document. I did this by using validators, classes and functions.
