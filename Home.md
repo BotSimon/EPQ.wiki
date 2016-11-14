@@ -147,7 +147,7 @@ I made use of dymamic pages, and about half of chapter 2. This ^ is the basic st
 
 9/10/16
 
-Made use of templates and bootstrap. The top section of my code looked like this:
+Made use of templates and bootstrap. The top section of my "hello.py" looked like this:
 
     from flask import Flask, render_template
     from flask_script import Manager
@@ -180,6 +180,56 @@ I also wrote some error handlers
 
 The base template I used is on page 30 of the Python book.
 
+This is what the base template bootstrap code looks like:
+
+    {% extends "bootstrap/base.html" %}
+
+    {% block title %}Flasky{% endblock %}
+{% block styles %}
+{{super()}}
+<link rel="stylesheet"
+	href="{{url_for('.static', filename='mystyle.css')}}">
+{% endblock %}
+{% block navbar %}
+<div class="navbar navbar-inverse" role="navigation">
+	<div class="container">
+		<div class="navbar-header">
+			<button type="button" class="navbar-toggle"
+			data-toggle="collapse" data-target=".navbar-collapse">
+				<span class="sr-0only">Toggle navigation</span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+			</button>
+			<a class="navbar-brand" href="/">BookReviewSite</a>
+		</div>
+
+		<div class="navbar-collapse collapse">
+			<ul class="nav navbar-nav">
+			<li class="{{home_active}}"><a href="/">Home</a></li>
+			<li class="{{write_active}}"><a href="write">Write</a></li>
+			<li class="{{read_active}}"><a href="read">Read</a></li>
+			<li class="{{search_active}}"><a href="search">Search</a><li>	
+			</ul>
+		</div>
+	</div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="container">
+	{% for message in get_flashed_messages() %}
+	<div class="alert alert-warning">
+		<button type="button" class="close" data-dismiss="alert">&times;</button>
+		{{ message }}
+	</div>
+	{% endfor %}
+
+	{% block page_content %}{% endblock %}
+</div>
+ 
+{% endblock %}
+
+
 An example of a template is the index template here:
 
     {% extends "base.html" %}
@@ -193,3 +243,5 @@ An example of one of the error templates, the 404 template, is here:
     {% block page_content %}
     {<h1>page not found :(</h1>
     {% endblock %}
+
+16/10/16
