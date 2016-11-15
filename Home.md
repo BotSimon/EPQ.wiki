@@ -268,7 +268,7 @@ Here is what my function looks like:
     def writetofile (name, review, author, title):
         text="name: {}, \nreview: {}, \nauthor: {}, \ntitle: {}".format(name, review, author, title)
         filename="{}_{}_{}".format(author, title, name)
-        completename = os.path.join(save_path, filename+".txt")
+        completename = (filename+".txt")
         file1 = open(completename, "w")
         file1.write(text)
         file1.close()
@@ -289,4 +289,23 @@ Basically "if form.validate_on_submit:", validates on submit (passes the validat
 
 15/11/16
 
-The files kept saving to the cwd (current working directory) instead of my /reviews folder. So after spending an hour or so searching the internet, I re wrote the "writetofile" function so it writes the files straight into the reviews folder.
+The files kept saving to the cwd (current working directory) instead of my /reviews folder. 
+
+This is a picture of the files going into the cwd: http://i.imgur.com/neHflFh.png
+
+So after spending an hour or so searching the internet, I re wrote the "writetofile" function so it writes the files straight into the reviews folder.
+
+This is what my code looked like after I changed it:
+
+  def writetofile (name, review, author, title):
+        text="name: {}, \nreview: {}, \nauthor: {}, \ntitle: {}".format(name, review, author, title)
+        save_path = '/home/pi/Desktop/foldera/reviews'
+        filename="{}_{}_{}".format(author, title, name)
+        completename = os.path.join(save_path, filename+".txt")
+        file1 = open(completename, "w")
+        file1.write(text)
+        file1.close()
+
+The path in which the files are saved is now hard coded into the filename.
+
+This is a picture of the reviews going into the review folder: http://imgur.com/XT4Uviy
