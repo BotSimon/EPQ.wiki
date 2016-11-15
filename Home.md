@@ -309,3 +309,27 @@ This is what my code looked like after I changed it:
 The path in which the files are saved is now hard coded into the filename.
 
 This is a picture of the reviews going into the review folder: http://imgur.com/XT4Uviy
+
+I decided that I wanted there to be some sort of confirmation for the user if they have either failed the validation, or have submitted a successful review. I decided to use the "flash" command for this.
+
+Here is an example of the banner confirming that the user has submitted a review:  http://imgur.com/jjvjOiv
+
+Here is the updated write function, showing the code I used to show the notification banner:
+
+    form = NameForm()
+    if form.validate_on_submit():
+        name = form.name.data
+        review = form.review.data
+        author = form.author.data
+        title = form.title.data
+        writetofile(name, review, author, title)
+        flash('Your review has been submitted.')
+        return render_template('write.html',
+            form = form, write_active="active")
+    else:
+        return render_template('write.html',
+            form = form, write_active="active")
+        flash('You need to write something in all of the boxes.')
+
+Here is a copy of the original Vi code so you can see the "app.route" and paramater passing at the top: http://imgur.com/q6jb4Yc
+
