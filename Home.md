@@ -287,3 +287,6 @@ I then passed those variables into my 'write' approute. This is what it looks li
 
 Basically "if form.validate_on_submit:", validates on submit (passes the validation) then the variables from the class are passed into the "writetofile" function, where the writetofile function is passed. I haven't however created an alternative as to what happens if the class does *not* validate on submit, or a way to acknowledge whether or not the file has been sucessfully uploaded.
 
+15/11/16
+
+The files kept saving to the cwd (current working directory) instead of my /reviews folder. So after spending an hour or so searching the internet, I re wrote the "writetofile" function so it writes the files straight into the reviews folder.
