@@ -297,7 +297,7 @@ So after spending an hour or so searching the internet, I re wrote the "writetof
 
 This is what my code looked like after I changed it:
 
-  def writetofile (name, review, author, title):
+   def writetofile (name, review, author, title):
         text="name: {}, \nreview: {}, \nauthor: {}, \ntitle: {}".format(name, review, author, title)
         save_path = '/home/pi/Desktop/foldera/reviews'
         filename="{}_{}_{}".format(author, title, name)
