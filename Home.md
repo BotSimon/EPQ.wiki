@@ -297,14 +297,14 @@ So after spending an hour or so searching the internet, I re wrote the "writetof
 
 This is what my code looked like after I changed it:
 
-   def writetofile (name, review, author, title):
-        text="name: {}, \nreview: {}, \nauthor: {}, \ntitle: {}".format(name, review, author, title)
-        save_path = '/home/pi/Desktop/foldera/reviews'
-        filename="{}_{}_{}".format(author, title, name)
-        completename = os.path.join(save_path, filename+".txt")
-        file1 = open(completename, "w")
-        file1.write(text)
-        file1.close()
+   def writetofile (name, review, author, title):    
+        text="name: {}, \nreview: {}, \nauthor: {}, \ntitle: {}".format(name, review, author, title)  
+        save_path = '/home/pi/Desktop/foldera/reviews'    
+        filename="{}_{}_{}".format(author, title, name)    
+        completename = os.path.join(save_path, filename+".txt")    
+        file1 = open(completename, "w")    
+        file1.write(text)    
+        file1.close()    
 
 The path in which the files are saved is now hard coded into the filename.
 
