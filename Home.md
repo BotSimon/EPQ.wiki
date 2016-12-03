@@ -331,5 +331,70 @@ Here is the updated write function, showing the code I used to show the notifica
             form = form, write_active="active")
         flash('You need to write something in all of the boxes.')
 
-Here is a copy of the original Vi code so you can see the "app.route" and paramater passing at the top: http://imgur.com/q6jb4Yc
+Here is a copy of the original Vi code so you can see the "app.route" and parameter passing at the top: http://imgur.com/q6jb4Yc
+
+3/12/16
+
+Today I decided that I was going to do the "browse" and "recall" parts of the program. So namely do the part where users would be able to view a list of Reviews, and select which one they wanted to view and recall it.
+
+I created two new app.routes, 'browse" and '/read/,filename>'). These would be the browse and recall routes respectively.
+
+For the 'browse' approute I wrote this code:
+
+@app.route('/browse')
+def browse():
+
+    filenames=['name_title_author.txt']
+    path='/home/pi/Desktop/foldera/reviews'
+    for filename in os.listdir(path):
+        print(filename)	
+	filenames.append(filename)
+    reviews=[]
+    for filename in filenames:
+	print(filename)
+	prefix=filename.split('.',1)[0]
+	print(prefix)
+	(name,title,author)=prefix.split('_',3)
+	
+        displayname="{} {} {}".format(title, author, name)
+	url="read/{}".format(filename)
+	review={'url':url, 'displayname': displayname}
+	print(review)
+	reviews.append(review)
+    return render_template('browse.html', browse_active="active", reviews=reviews)
+
+The path to the reviews folder is '/home/pi/Desktop/foldera/reviews'. 
+
+I then call a for loop where the program lists the contents of the 'reviews' folder and prints them for the user to see. This can be seen here:
+
+The format of 'name_title_'author' is then appended to each of the reviews (hence the loop).
+
+I wanted to separate'name_title_author.txt' and isolate the variables by splitting it so I would have the 'name' 'title' and 'author' individually. The following code does this:
+
+    for filename in filenames:
+        print(filename)
+        prefix=filename.split('.',1)[0]
+        print(prefix)
+        (name,title,author)=prefix.split('_',3)
+
+I started by splitting 'name_title_author' from '.txt'. I did this using "prefix.split". I initially split 'name_title_author' from '.txt' and discarded '.txt'. I did this by splitting the string **once** at the first instance of a '.' into two parts (hence the 1). I was then left with 'name_author_txt' and split it using 
+  
+    (name,title,author)=prefix.split('_',3)
+
+I split the string at each of the instances of '_', three times (hence the three) into three parts (name,title,author). I had now successfully separated the variables from each other and isolated them!
+
+*hooray*
+
+I then went about creating the link, so when one clicked on one of the reviews (as shown above in the image above) it would take them to a page that would have the review on it. I did this using this code:
+   
+    displayname="{} {} {}".format(title, author, name)
+    url="read/{}".format(filename)
+    review={'url':url, 'displayname': displayname}
+    print(review)
+    reviews.append(review)
+
+
+
+
+
 
