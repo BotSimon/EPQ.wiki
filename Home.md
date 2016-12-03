@@ -393,6 +393,57 @@ I then went about creating the link, so when one clicked on one of the reviews (
     print(review)
     reviews.append(review)
 
+'{}' is a placeholder for a variable outside of the statement. So 
+
+    displayname="{} {} {}".format(title, author, name)
+
+Puts the variables 'title, author, name' into a statement contained in displayname in the format displayed. So essentially '{} {} {}' in displayname is a placeholder for 
+
+    "title author name"
+
+Which is in turn a placeholder for whatever is inside of the variables, for example
+
+    "Harry Potter JK Rowling Sam Yelland"
+
+The URL is then saved as 
+
+    "read/{}".format(filename) 
+
+so whatever the filename is will be the name of the URL, as can be seen here:
+
+So now that the URL has been created, we need to be able to navigate to it. This is what
+
+    review={'url':url, 'displayname': displayname}
+    print(review)
+    reviews.append(review)
+
+does. The 'review' is what appears on the screen (the list). What we see is the displayname. It is also a link, so when you click on it it sends you to the correct url. So basically it appears to be the displayname but when you click on it it sends you to a specific URL. 
+
+The 'read' app.route looks like this:
+
+    @app.route('/read/<filename>')
+    def read(filename):
+        prefix=filename.split('.',1)[0]
+        (name,title,author)=prefix.split('_',3)
+        read_path = '/home/pi/Desktop/foldera/reviews'
+        completename = os.path.join(read_path, filename)
+        file1 = open(completename, "r")
+        review=file1.read()
+        file1.close()
+
+        return render_template('read.html, review=review, name=name, author=author)
+
+'read_path' is the variable containing the path to the reviews so the program knows where they are and can access them.
+
+'completename' is the 'filename' and the 'read_path' combined. I used os.path.join (joining a path to a string).
+
+Essentially what happens is when a user clicks on a review the program takes a note of the name of the review, then goes into the 'read_path' and finds the matching review and returns it. The review a user chooses is stored in 'filename' which is then accessed by searching for 'filename' in the 'read_path'.
+
+    file1 = open(completename, "r")
+    review=file1.read()
+    file1.close()
+
+Completename is then opened for reading (hence the '"r"', not a 'w' as seen in the "writetofile" function") by accessing the filepath. The review is then opened for reading, presented and then the file is closed again. This is a picture of the read function in action:
 
 
 
