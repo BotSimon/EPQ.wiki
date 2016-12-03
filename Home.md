@@ -337,7 +337,7 @@ Here is a copy of the original Vi code so you can see the "app.route" and parame
 
 Today I decided that I was going to do the "browse" and "recall" parts of the program. So namely do the part where users would be able to view a list of Reviews, and select which one they wanted to view and recall it.
 
-I created two new app.routes, 'browse" and '/read/,filename>'). These would be the browse and recall routes respectively.
+I created two new app.routes, 'browse" and '/read/<filename>'). These would be the browse and recall routes respectively.
 
 For the 'browse' approute I wrote this code:
 
