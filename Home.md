@@ -86,7 +86,7 @@ This for some reason allowed me permission to get into the virtual environment.
 **GET VNC WORKING ON LAPTOP**
 Learn vi
 
-1/10/16
+**1/10/16**
 
 Created a *very* basic web page. The original code was this:
 
@@ -145,7 +145,7 @@ After an hour or two I came up with this code:
 
 I made use of dymamic pages, and about half of chapter 2. This ^ is the basic structure of the site.
 
-9/10/16
+**9/10/16**
 
 Made use of templates and bootstrap. The top section of my "hello.py" looked like this:
 
@@ -244,7 +244,7 @@ An example of one of the error templates, the 404 template, is here:
     {<h1>page not found :(</h1>
     {% endblock %}
 ![](http://imgur.com/flrm9GJ) (This is an example of both the base template and the error template) http://imgur.com/flrm9GJ
-16/10/16
+**16/10/16**
 
 Today I managed to get the 'write' app route to actually ask for and save a word document. I did this by using validators, classes and functions.
 
@@ -287,7 +287,7 @@ I then passed those variables into my 'write' approute. This is what it looks li
 
 Basically "if form.validate_on_submit:", validates on submit (passes the validation) then the variables from the class are passed into the "writetofile" function, where the writetofile function is passed. I haven't however created an alternative as to what happens if the class does *not* validate on submit, or a way to acknowledge whether or not the file has been sucessfully uploaded.
 
-15/11/16
+**15/11/16**
 
 The files kept saving to the cwd (current working directory) instead of my /reviews folder. 
 
@@ -333,7 +333,7 @@ Here is the updated write function, showing the code I used to show the notifica
 
 Here is a copy of the original Vi code so you can see the "app.route" and parameter passing at the top: http://imgur.com/q6jb4Yc
 
-3/12/16
+**3/12/16**
 
 Today I decided that I was going to do the "browse" and "recall" parts of the program. So namely do the part where users would be able to view a list of Reviews, and select which one they wanted to view and recall it.
 
